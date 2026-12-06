@@ -1,5 +1,14 @@
 {
   "redirects": [
-    { "source": "/PAY/:codigo([2-9][0-9A-HJKMNP-TV-Z]{7})", "destination": "https://app.kiwisystems.mx/p/:codigo", "permanent": false }
+    {
+      "source": "/PAY/:codigo([2-9][0-9A-HJKMNP-TV-Z]{7})",
+      "destination": "https://app.kiwisystems.mx/p/:codigo",
+      "permanent": false
+    },
+    {
+      "source": "/:direccion((?!(?:[Pp][Aa][Yy]|[Aa][Gg][Ee][Nn][Dd][Aa]|[Tt][Ee][Rr][Mm][Ii][Nn][Oo][Ss])(?:/|$))[A-Za-z0-9][A-Za-z0-9-]{2,39})",
+      "destination": "https://app.kiwisystems.mx/:direccion",
+      "permanent": false
+    }
   ]
 }
