@@ -916,42 +916,11 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 })
 
 // ══════════════════════════════════════════════════════════════════════════
-//  KWLANDING_BUZON_V1 · 29-oct-2026 · [stated] Oscar: «mandé una solicitud pero nunca
-//  llegó al dashboard, al correo sí». MEDIDO: este formulario solo iba a Formspree (el
-//  correo); nunca escribía en `solicitudes_contacto`, que es lo que lee el Buzón de
-//  KIWI MASTER. Ahora va a los DOS: al Buzón (insert público de la base de KIWI PAY, el
-//  mismo que usa el login de Pay; la base valida nombre, WhatsApp y correo y pone un
-//  tope contra spam) y al correo. Con que llegue a uno, la persona ve «enviado».
-//  Los dos WhatsApp de KIWI SYSTEMS son válidos ([stated] Oscar): desde el 19-nov aquí va el oficial (1510).
+//  KWLANDING_BUZON_V2 · 7-dic-2026 · el formulario va al Buzón de KIWI MASTER y al correo, como desde
+//  el 29-oct (KWLANDING_BUZON_V1), pero el Buzón, el correo y el número de ventas viven ahora en UNA sola
+//  fuente: /kiwi/kwContacto.js (window.kwContacto), que también usa Kiwi en la conversación guiada.
 // ══════════════════════════════════════════════════════════════════════════
-const KW_BUZON_URL  = 'https://hdkncsakshhzsyoenbpd.supabase.co/rest/v1/solicitudes_contacto'
-const KW_BUZON_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhka25jc2Frc2hoenN5b2VuYnBkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkwNTkxNzAsImV4cCI6MjA5NDYzNTE3MH0.0x3yZ_MGw6bZOMMt1HV1Yr61V59J3BrusEgEIlpPoc4'   // llave PÚBLICA (anon): solo permite dejar el mensaje
-//  El número de ventas vive en /kiwi/kwKiwiWa.js (KWLANDING_KIWI_WA_V1): una sola fuente → window.KW_WA_VENTAS
 const _kwFormAbierto = Date.now()
-
-async function _kwAlBuzon (r) {
-  try {
-    const res = await fetch(KW_BUZON_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'apikey': KW_BUZON_ANON, 'Authorization': 'Bearer ' + KW_BUZON_ANON, 'Prefer': 'return=minimal' },
-      body: JSON.stringify(r)
-    })
-    if (res.ok) return { ok: true }
-    const t = await res.text().catch(() => '')
-    return { ok: false, tope: /KW_CONTACTO_TOPE/.test(t), invalido: /KW_CONTACTO_INVALIDO/.test(t) }
-  } catch (e) { return { ok: false } }
-}
-
-async function _kwAlCorreo (datos) {
-  try {
-    const res = await fetch('https://formspree.io/f/meewyzgy', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(datos)
-    })
-    return res.ok
-  } catch (e) { return false }
-}
 
 window._enviarContacto = async function() {
   const nombre    = document.getElementById('f-nombre')?.value.trim()
@@ -967,19 +936,19 @@ window._enviarContacto = async function() {
 
   errEl.style.display = 'none'
 
+  const C = window.kwContacto
+  if (!C) return error('No se pudo cargar el formulario. Recarga la página.')
   if (!nombre || !correo || !whatsapp) return error('Por favor completa nombre, correo y WhatsApp.')
   //  Las mismas reglas que la base (kw_contacto_filtro), para avisar antes de enviar
-  if (nombre.length < 2 || nombre.length > 80) return error('Revisa tu nombre.')
-  const dig = whatsapp.replace(/\D/g, '')
-  if (dig.length < 10 || dig.length > 13) return error('Revisa tu WhatsApp: 10 dígitos, con lada.')
-  if (!/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(correo)) return error('Ese correo no parece válido.')
+  const malo = C.revisar({ nombre, telefono: whatsapp, correo, correoObligatorio: true })
+  if (malo) return error(malo)
 
   if (btn) { btn.textContent = 'Enviando...'; btn.disabled = true }
 
   const exito = () => {
     document.getElementById('form-fields').style.display = 'none'
     document.getElementById('form-success').style.display = 'block'
-    const msg = encodeURIComponent(
+    const msg = (
       '¡Hola! Me interesa KIWI SYSTEMS.\n\n' +
       '👤 Nombre: ' + nombre + '\n' +
       '📧 Correo: ' + correo + '\n' +
@@ -987,17 +956,17 @@ window._enviarContacto = async function() {
       '👥 Cobradores: ' + (cobradores || '—')
     )
     const waBtn = document.getElementById('wa-btn-success')
-    if (waBtn && window.KW_WA_VENTAS) { waBtn.href = 'https://wa.me/' + window.KW_WA_VENTAS + '?text=' + msg; waBtn.style.display = 'inline-block' }
+    if (waBtn) { waBtn.href = C.enlaceWa(msg); waBtn.style.display = 'inline-block' }
   }
 
   //  Un bot (llenó la trampa o mandó en menos de 3 s) ve «enviado» y no se guarda nada
   if (trampa || Date.now() - _kwFormAbierto < 3000) return exito()
 
   const [buzon, correoOk] = await Promise.all([
-    _kwAlBuzon({ tipo: 'contratar', nombre, telefono: whatsapp, correo,
+    C.alBuzon({ tipo: 'contratar', nombre, telefono: whatsapp, correo,
       mensaje: 'Ciudad: ' + (ciudad || '—') + ' · Cobradores: ' + (cobradores || '—'),
       empresa_origen: 'Página kiwisystems.mx', estado: 'nuevo' }),
-    _kwAlCorreo({ nombre, email: correo, whatsapp, ciudad, cobradores })
+    C.alCorreo({ nombre, email: correo, whatsapp, ciudad, cobradores })
   ])
   if (buzon.ok || correoOk) return exito()
   if (buzon.tope) return error('Ya recibimos tus mensajes. Te contactamos por WhatsApp.')
@@ -1205,7 +1174,8 @@ document.querySelectorAll('a[href="'+web+'"]').forEach(function(a){a.href=url;a.
   alScroll()
 })()
 </script>
-<!-- KWLANDING_KIWI_WA_V1 · 7-dic-2026 · Kiwi flotante que lleva a WhatsApp (paso 1) -->
-<script type="module" src="/kiwi/kwKiwiWa.js"></script>
+<!-- KWLANDING_KIWI_GUIA_V1 · 7-dic-2026 · Kiwi: la conversación guiada (fichas aprobadas de Connect) y los canales de contacto -->
+<script type="module" src="/kiwi/kwContacto.js"></script>
+<script type="module" src="/kiwi/kwKiwiGuia.js"></script>
 </body>
 </html>
