@@ -926,7 +926,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 // ══════════════════════════════════════════════════════════════════════════
 const KW_BUZON_URL  = 'https://hdkncsakshhzsyoenbpd.supabase.co/rest/v1/solicitudes_contacto'
 const KW_BUZON_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhka25jc2Frc2hoenN5b2VuYnBkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkwNTkxNzAsImV4cCI6MjA5NDYzNTE3MH0.0x3yZ_MGw6bZOMMt1HV1Yr61V59J3BrusEgEIlpPoc4'   // llave PÚBLICA (anon): solo permite dejar el mensaje
-const KW_WA_VENTAS  = '528122961510'
+//  El número de ventas vive en /kiwi/kwKiwiWa.js (KWLANDING_KIWI_WA_V1): una sola fuente → window.KW_WA_VENTAS
 const _kwFormAbierto = Date.now()
 
 async function _kwAlBuzon (r) {
@@ -987,7 +987,7 @@ window._enviarContacto = async function() {
       '👥 Cobradores: ' + (cobradores || '—')
     )
     const waBtn = document.getElementById('wa-btn-success')
-    if (waBtn) { waBtn.href = 'https://wa.me/' + KW_WA_VENTAS + '?text=' + msg; waBtn.style.display = 'inline-block' }
+    if (waBtn && window.KW_WA_VENTAS) { waBtn.href = 'https://wa.me/' + window.KW_WA_VENTAS + '?text=' + msg; waBtn.style.display = 'inline-block' }
   }
 
   //  Un bot (llenó la trampa o mandó en menos de 3 s) ve «enviado» y no se guarda nada
@@ -1205,5 +1205,7 @@ document.querySelectorAll('a[href="'+web+'"]').forEach(function(a){a.href=url;a.
   alScroll()
 })()
 </script>
+<!-- KWLANDING_KIWI_WA_V1 · 7-dic-2026 · Kiwi flotante que lleva a WhatsApp (paso 1) -->
+<script type="module" src="/kiwi/kwKiwiWa.js"></script>
 </body>
 </html>
