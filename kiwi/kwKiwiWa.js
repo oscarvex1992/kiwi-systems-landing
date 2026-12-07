@@ -1,5 +1,5 @@
 // ══════════════════════════════════════════════════════════════════════════════
-//  KIWI SYSTEMS · /kiwi/kwKiwiWa.js — 7-dic-2026 · KWLANDING_KIWI_WA_V1
+//  KIWI SYSTEMS · /kiwi/kwKiwiWa.js — 7-dic-2026 · KWLANDING_KIWI_WA_V2 (V1 + más alto en escritorio)
 //  PASO 1 DE KIWI EN LA LANDING: Kiwi flotante que lleva a WhatsApp.
 //  [stated] Oscar (7-dic): cian de la casa · al tocarlo abre un globo · mensaje «Hola, quiero
 //  información de KIWI SYSTEMS» · en el inicio y en /pay.
@@ -50,6 +50,8 @@ const CSS =
   '.kw-kiwi-wa{display:block;margin-top:12px;background:#25D366;color:#fff;border-radius:9px;padding:10px 12px;' +
     'text-align:center;text-decoration:none;font-family:Montserrat,sans-serif;font-weight:700;font-size:13px}' +
   '.kw-kiwi-wa:hover{background:#1ebe5a}' +
+  //  KWLANDING_KIWI_WA_V2 · [stated] Oscar: «se ve muy hasta abajo». En pantalla ancha se despega más de la orilla
+  '@media (min-width:768px){.kw-kiwi{right:32px;bottom:calc(40px + env(safe-area-inset-bottom,0px))}}' +
   '@media (prefers-reduced-motion:reduce){.kw-kiwi-btn{animation:none;transition:none}}' +
   '@media print{.kw-kiwi{display:none}}'
 
