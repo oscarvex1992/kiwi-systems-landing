@@ -1,0 +1,12 @@
+{
+  "repo": "oscarvex1992/kiwi-core",
+  "version": "v1.1.0",
+  "commit": "f31aceaf2c6225cf694f28b87d1c1db857299dfd",
+  "destinos": {
+    "personaje": "core/personaje"
+  },
+  "archivos": {
+    "core/personaje/kwKiwi.js": "e3d9904346049055d166fda44756ce414e63ea157f3fb4777b8ed9fad5ef536f",
+    "scripts/kiwi_core.mjs": "3a61905b60b6db4907c382ec471043fdd222fdfb67a5456f3fd3086ba6dacf0f"
+  }
+}
