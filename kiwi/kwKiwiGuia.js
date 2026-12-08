@@ -214,7 +214,7 @@ function formulario () {
     const [buzon, correoOk] = await Promise.all([
       alBuzon({ tipo: 'contratar', nombre: d.nombre, telefono: d.telefono, correo: d.correo || null,
         mensaje: 'Desde Kiwi en la web' + (tema ? ' · le interesó: ' + tema : ''), empresa_origen: 'Kiwi · kiwisystems.mx', estado: 'nuevo' }),
-      alCorreo({ nombre: d.nombre, email: d.correo || '(sin correo)', whatsapp: d.telefono, origen: 'Kiwi en la web', interes: tema || '—' }),
+      alCorreo({ nombre: d.nombre, ...(d.correo ? { email: d.correo } : {}), whatsapp: d.telefono, origen: 'Kiwi en la web', interes: tema || '—' }),
     ])
     if (buzon.ok || correoOk) return listo()
     env.disabled = false; env.textContent = 'Enviar'
