@@ -153,6 +153,7 @@ nav{position:sticky;top:0;z-index:300;height:62px;display:flex;align-items:cente
 .cm{background:rgba(0,212,255,.05);border:1px solid rgba(0,212,255,.12);border-radius:14px;padding:20px;text-align:center}
 .cm-n{font-family:'Montserrat',sans-serif;font-size:32px;font-weight:900;color:var(--cyan);line-height:1;letter-spacing:-1px}
 .cm-l{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.45}
+.cm{min-width:0}.cm-n.cm-palabra{font-size:clamp(17px,4.6vw,26px);letter-spacing:-.5px}  /* KWLANDING_MEDIDO_V1 · una palabra en vez de un número: que no ensanche la rejilla en el teléfono */
 
 /* ── FRANQUICIAS ── */
 .franq{background:linear-gradient(135deg,#040E18 0%,#071A0F 60%,#0A1F14 100%);border-top:1px solid rgba(0,212,255,.08);border-bottom:1px solid rgba(0,212,255,.08)}
@@ -446,11 +447,14 @@ footer{background:rgba(0,0,0,.4);border-top:1px solid var(--border);padding:52px
   </div>
   <h1 class="hero-h1">
     De papel y Excel<br>
-    a control en <span class="accent">tiempo real</span>
+    a tu oficina <span class="accent">en segundos</span>
   </h1>
+  <!-- KWLANDING_MEDIDO_V1 · 13-dic-2026 · [stated] Oscar eligió «por lo medido»: en vez de «tiempo real», lo que se midió
+       en producción (6 al 12-dic, 3,706 cobros): el 93 % ya estaba en la oficina en menos de 1 minuto y la mitad en 12 s o
+       menos. Sin señal, el cobro se guarda en el teléfono y sube en cuanto vuelve. -->
   <p class="hero-sub">
-    Administra clientes, créditos, pagos, seguimiento y reportes
-    desde una sola plataforma.
+    Lo que tu equipo cobra en la calle llega a tu oficina en segundos, y si no hay señal, en cuanto vuelve.
+    Clientes, créditos, pagos, seguimiento y reportes en una sola plataforma.
   </p>
   <div class="hero-btns">
     <a class="btn-p" href="https://app.kiwisystems.mx/?demo=1" target="_blank" rel="noopener">▶ Probar la demo</a>
@@ -518,7 +522,7 @@ footer{background:rgba(0,0,0,.4);border-top:1px solid var(--border);padding:52px
         <span class="eco-badge b-live">● Disponible</span>
       </div>
       <div class="eco-name">KIWI AGENDA MANAGER</div>
-      <div class="eco-desc">Seguimiento de visitas, prospectos y programación de actividades para tu equipo en campo. Todo sincronizado en tiempo real.</div>
+      <div class="eco-desc">Seguimiento de visitas, prospectos y programación de actividades para tu equipo en campo. Todo sincronizado con tu equipo.</div>
       <div class="eco-pills">
         <span class="pill">Calendario de visitas</span>
         <span class="pill">Seguimiento de prospectos</span>
@@ -582,7 +586,7 @@ footer{background:rgba(0,0,0,.4);border-top:1px solid var(--border);padding:52px
     <div class="eq-card">
       <div class="eq-ico ico-c">👤</div>
       <div class="eq-role">Cobradores</div>
-      <div class="eq-desc">Registran pagos y visitas desde su celular. Sin papel, sin cuadernos, sin errores. Información en tiempo real.</div>
+      <div class="eq-desc">Registran pagos y visitas desde su celular. Sin papel, sin cuadernos, sin errores. Lo cobrado llega a la oficina en segundos, con o sin señal.</div>
     </div>
     <div class="eq-card">
       <div class="eq-ico ico-s">👥</div>
@@ -623,7 +627,7 @@ footer{background:rgba(0,0,0,.4);border-top:1px solid var(--border);padding:52px
     <div class="step">
       <div class="step-num">03</div>
       <div class="step-title">Gestiona cobranza</div>
-      <div class="step-desc">Tu equipo registra pagos en campo, genera comprobantes y reporta en tiempo real.</div>
+      <div class="step-desc">Tu equipo registra pagos en campo y genera comprobantes; lo cobrado llega a la oficina en segundos, con o sin señal.</div>
     </div>
     <div class="step">
       <div class="step-num">04</div>
@@ -641,7 +645,7 @@ footer{background:rgba(0,0,0,.4);border-top:1px solid var(--border);padding:52px
   </div>
   <div class="caso-inner reveal">
     <div>
-      <div class="caso-quote">Pasamos de cuadernos y Excel a tener todo en tiempo real. El equipo registra pagos desde el celular y yo veo el avance de la cartera al instante.</div>
+      <div class="caso-quote">Pasamos de cuadernos y Excel a tener cada cobro en la oficina en segundos. El equipo registra pagos desde el celular y yo veo el avance de la cartera en cuanto se cobra.</div>
       <div class="caso-who">Oscar — Fundador, ABC Inversiones</div>
       <div class="caso-where">Empresa de crédito y cobranza · Apodaca, Nuevo León</div>
     </div>
@@ -655,8 +659,9 @@ footer{background:rgba(0,0,0,.4);border-top:1px solid var(--border);padding:52px
         <div class="cm-l">Cuadernos de papel en uso</div>
       </div>
       <div class="cm">
-        <div class="cm-n">&lt;1s</div>
-        <div class="cm-l">Tiempo de registro de pago</div>
+        <!-- KWLANDING_MEDIDO_V1 · antes «<1s · Tiempo de registro de pago», sin medir (lo mide g314 desde el 13-dic) -->
+        <div class="cm-n cm-palabra">Segundos</div>
+        <div class="cm-l">Del cobro a la oficina</div>
       </div>
       <div class="cm">
         <div class="cm-n">24h</div>
